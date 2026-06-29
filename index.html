@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nakel — Full-Stack Developer</title>
+    <meta name="description" content="Full-stack developer. Next.js, Python, AI. Live demos: VaultSync, ScriptViral, AttendPro.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0b;
+            --surface: #141416;
+            --border: #27272a;
+            --text: #fafafa;
+            --muted: #a1a1aa;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --green: #22c55e;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+        header {
+            padding: 3rem 0 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--green);
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 700; letter-spacing: -0.03em; }
+        h1 span { color: var(--muted); font-weight: 500; }
+        .lead { font-size: 1.125rem; color: var(--muted); margin-top: 0.75rem; max-width: 540px; }
+        .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.65rem 1.1rem; border-radius: 8px;
+            font-weight: 500; font-size: 0.9375rem; text-decoration: none;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+        .btn-ghost:hover { border-color: var(--muted); }
+        section { padding: 2.5rem 0; }
+        section h2 {
+            font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em;
+            color: var(--muted); margin-bottom: 1.25rem;
+        }
+        .grid { display: grid; gap: 1rem; }
+        @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+        .card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 12px; padding: 1.25rem;
+            display: flex; flex-direction: column; gap: 0.5rem;
+        }
+        .card-featured { grid-column: 1 / -1; border-color: rgba(59, 130, 246, 0.35); }
+        @media (min-width: 640px) {
+            .card-featured { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.5rem; }
+        }
+        .card h3 { font-size: 1.125rem; font-weight: 600; }
+        .card p { color: var(--muted); font-size: 0.9375rem; }
+        .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.25rem; }
+        .tag {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem;
+            color: var(--muted); background: var(--bg); border: 1px solid var(--border);
+            padding: 0.15rem 0.45rem; border-radius: 4px;
+        }
+        .card-actions { margin-top: auto; padding-top: 0.5rem; }
+        .services { display: grid; gap: 0.75rem; }
+        @media (min-width: 640px) { .services { grid-template-columns: repeat(2, 1fr); } }
+        .service {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 10px; padding: 1rem 1.15rem;
+        }
+        .service strong { display: block; margin-bottom: 0.25rem; }
+        .service span { color: var(--muted); font-size: 0.875rem; }
+        footer {
+            padding: 2rem 0 3rem; border-top: 1px solid var(--border);
+            color: var(--muted); font-size: 0.875rem;
+        }
+        footer a { color: var(--text); }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <div class="badge">Available for freelance & contract work</div>
+            <h1>Nakel <span>— Developer</span></h1>
+            <p class="lead">I build web apps, admin dashboards, and AI tools. Next.js, Python, Supabase — shipped and deployed, not just tutorials.</p>
+            <div class="cta-row">
+                <a class="btn btn-primary" href="https://vaultsync-zeta.vercel.app" target="_blank" rel="noopener">View live demo ↗</a>
+                <a class="btn btn-ghost" href="https://github.com/Nakel-dev" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </header>
+
+        <section>
+            <h2>Live projects</h2>
+            <div class="grid">
+                <article class="card card-featured">
+                    <div>
+                        <h3>VaultSync</h3>
+                        <p>Turn ChatGPT & Claude exports into clean Obsidian markdown. OAuth, client-side parsing, production-ready.</p>
+                        <div class="tags">
+                            <span class="tag">Next.js</span><span class="tag">OAuth</span><span class="tag">SaaS</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary" href="https://vaultsync-zeta.vercel.app" target="_blank" rel="noopener">Open demo ↗</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <h3>ScriptViral</h3>
+                    <p>AI-powered viral video script generator for content teams.</p>
+                    <div class="tags"><span class="tag">Next.js</span><span class="tag">Gemini</span></div>
+                    <div class="card-actions">
+                        <a class="btn btn-ghost" href="https://scriptviral-peach.vercel.app/dashboard" target="_blank" rel="noopener">Open demo ↗</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <h3>AttendPro</h3>
+                    <p>Multi-tenant staff attendance & leave management — web + desktop.</p>
+                    <div class="tags"><span class="tag">Next.js</span><span class="tag">Supabase</span><span class="tag">Electron</span></div>
+                    <div class="card-actions">
+                        <a class="btn btn-ghost" href="https://staff-attendance-system-tau.vercel.app/auth" target="_blank" rel="noopener">Open demo ↗</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <h3>SaveMyChat</h3>
+                    <p>Chrome extension to save and export AI chat conversations (Manifest V3).</p>
+                    <div class="tags"><span class="tag">Chrome MV3</span><span class="tag">Extension</span></div>
+                    <div class="card-actions">
+                        <a class="btn btn-ghost" href="https://github.com/Nakel-dev/savemychat-browser-extension" target="_blank" rel="noopener">View project ↗</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <h3>Expense Tracker API</h3>
+                    <p>Full CRUD REST API with filtering, pagination, and SQLite.</p>
+                    <div class="tags"><span class="tag">FastAPI</span><span class="tag">Python</span></div>
+                    <div class="card-actions">
+                        <a class="btn btn-ghost" href="https://github.com/Nakel-dev/expense-tracker-api" target="_blank" rel="noopener">View project ↗</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>What I can build for you</h2>
+            <div class="services">
+                <div class="service"><strong>Websites & dashboards</strong><span>Admin panels, internal tools, client portals</span></div>
+                <div class="service"><strong>AI integrations</strong><span>Chatbots, content tools, workflow automation</span></div>
+                <div class="service"><strong>Chrome extensions</strong><span>MV3 extensions for productivity & data capture</span></div>
+                <div class="service"><strong>MVPs & fixes</strong><span>Ship fast, fixed scope, clear deliverables</span></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Work together</h2>
+            <p style="color: var(--muted); margin-bottom: 1rem;">Fixed-scope projects. Free 15-minute discovery call — no pitch deck.</p>
+            <a class="btn btn-primary" href="mailto:hello.nakel.dev@gmail.com?subject=Project%20inquiry">Email me</a>
+        </section>
+
+        <footer>
+            <p>© Nakel · <a href="https://github.com/Nakel-dev" target="_blank" rel="noopener">GitHub</a></p>
+        </footer>
+    </div>
+</body>
+</html>
