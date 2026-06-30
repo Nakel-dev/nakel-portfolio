@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nakel — Full-Stack Developer</title>
-    <meta name="description" content="Full-stack developer. Next.js, Python, AI. Live demos: VaultSync, ScriptViral, AttendPro.">
+    <title>Makanjuola Akinlekan — Full-Stack & Bot Developer</title>
+    <meta name="description" content="Makanjuola Akinlekan (Nakel-dev). Web apps, WhatsApp/Telegram bots, AI tools, Chrome extensions. Ibadan, Nigeria.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -18,6 +18,7 @@
             --accent: #3b82f6;
             --accent-hover: #2563eb;
             --green: #22c55e;
+            --bot: #a855f7;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -28,10 +29,7 @@
             min-height: 100vh;
         }
         .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
-        header {
-            padding: 3rem 0 2rem;
-            border-bottom: 1px solid var(--border);
-        }
+        header { padding: 3rem 0 2rem; border-bottom: 1px solid var(--border); }
         .badge {
             display: inline-block;
             font-family: 'JetBrains Mono', monospace;
@@ -43,9 +41,15 @@
             border-radius: 999px;
             margin-bottom: 1rem;
         }
-        h1 { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 700; letter-spacing: -0.03em; }
-        h1 span { color: var(--muted); font-weight: 500; }
-        .lead { font-size: 1.125rem; color: var(--muted); margin-top: 0.75rem; max-width: 540px; }
+        h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; }
+        .aka { color: var(--muted); font-weight: 500; font-size: 1.125rem; margin-top: 0.25rem; }
+        .lead { font-size: 1.0625rem; color: var(--muted); margin-top: 0.75rem; max-width: 620px; }
+        .contact-bar {
+            display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;
+            margin-top: 1.25rem; font-size: 0.875rem; color: var(--muted);
+        }
+        .contact-bar a { color: var(--text); text-decoration: none; }
+        .contact-bar a:hover { color: var(--accent); }
         .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
         .btn {
             display: inline-flex; align-items: center; gap: 0.4rem;
@@ -57,11 +61,13 @@
         .btn-primary:hover { background: var(--accent-hover); }
         .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
         .btn-ghost:hover { border-color: var(--muted); }
+        .btn-bot { border-color: rgba(168, 85, 247, 0.4); color: #d8b4fe; }
         section { padding: 2.5rem 0; }
         section h2 {
             font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em;
-            color: var(--muted); margin-bottom: 1.25rem;
+            color: var(--muted); margin-bottom: 0.35rem;
         }
+        .section-note { color: var(--muted); font-size: 0.875rem; margin-bottom: 1.25rem; }
         .grid { display: grid; gap: 1rem; }
         @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
         .card {
@@ -69,19 +75,21 @@
             border-radius: 12px; padding: 1.25rem;
             display: flex; flex-direction: column; gap: 0.5rem;
         }
+        .card-bot { border-color: rgba(168, 85, 247, 0.3); }
         .card-featured { grid-column: 1 / -1; border-color: rgba(59, 130, 246, 0.35); }
         @media (min-width: 640px) {
             .card-featured { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.5rem; }
         }
-        .card h3 { font-size: 1.125rem; font-weight: 600; }
-        .card p { color: var(--muted); font-size: 0.9375rem; }
+        .card h3 { font-size: 1.0625rem; font-weight: 600; }
+        .card p { color: var(--muted); font-size: 0.9rem; }
         .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.25rem; }
         .tag {
             font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem;
             color: var(--muted); background: var(--bg); border: 1px solid var(--border);
             padding: 0.15rem 0.45rem; border-radius: 4px;
         }
-        .card-actions { margin-top: auto; padding-top: 0.5rem; }
+        .tag-bot { color: #d8b4fe; border-color: rgba(168, 85, 247, 0.35); }
+        .card-actions { margin-top: auto; padding-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
         .services { display: grid; gap: 0.75rem; }
         @media (min-width: 640px) { .services { grid-template-columns: repeat(2, 1fr); } }
         @media (min-width: 900px) { .services { grid-template-columns: repeat(3, 1fr); } }
@@ -102,67 +110,150 @@
     <div class="wrap">
         <header>
             <div class="badge">Available for freelance & contract work</div>
-            <h1>Nakel <span>— Developer</span></h1>
-            <p class="lead">Full-stack developer — web apps, SaaS, APIs, AI tools, extensions, and automation. Next.js, Python, Supabase, FastAPI — built and deployed, not just tutorials.</p>
+            <h1>Makanjuola Akinlekan</h1>
+            <p class="aka">Nakel-dev · Full-Stack & Bot Developer</p>
+            <p class="lead">I build web apps, SaaS, WhatsApp/Telegram bots, AI tools, Chrome extensions, and automation. Next.js, Python, FastAPI, Supabase, Cloudflare Workers — shipped and deployed.</p>
+            <div class="contact-bar">
+                <a href="mailto:Akinlekanm@gmail.com">Akinlekanm@gmail.com</a>
+                <a href="tel:+2348065715557">+234 806 571 5557</a>
+                <span>07911 Owode Housing Estate, Ibadan, Oyo State, Nigeria</span>
+            </div>
             <div class="cta-row">
-                <a class="btn btn-primary" href="https://vaultsync-zeta.vercel.app" target="_blank" rel="noopener">View live demo ↗</a>
-                <a class="btn btn-ghost" href="https://github.com/Nakel-dev" target="_blank" rel="noopener">GitHub</a>
+                <a class="btn btn-primary" href="https://github.com/Nakel-dev" target="_blank" rel="noopener">GitHub: Nakel-dev ↗</a>
+                <a class="btn btn-ghost" href="https://vaultsync-zeta.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
             </div>
         </header>
 
         <section>
-            <h2>Live projects</h2>
+            <h2>Bots & messaging</h2>
+            <p class="section-note">WhatsApp, Telegram, webhooks, LLM parsing, scheduled automation.</p>
+            <div class="grid">
+                <article class="card card-bot card-featured">
+                    <div>
+                        <h3>WhatsApp Birthday Bot</h3>
+                        <p>Upload WhatsApp group chat exports — Gemini extracts birthdays — extension auto-sends scheduled messages on WhatsApp Web. Cloudflare Worker API with rate limiting.</p>
+                        <div class="tags">
+                            <span class="tag tag-bot">WhatsApp</span><span class="tag">Chrome MV3</span><span class="tag">Gemini</span><span class="tag">Workers</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary" href="https://github.com/Nakel-dev/whatsapp-birthday-bot" target="_blank" rel="noopener">GitHub ↗</a>
+                        <a class="btn btn-ghost btn-bot" href="https://whatsapp-birthday-bot-api.wabday-reminder.workers.dev" target="_blank" rel="noopener">Live API ↗</a>
+                    </div>
+                </article>
+                <article class="card card-bot">
+                    <h3>Twitter Telegram Curator</h3>
+                    <p>Telegram bot automation for content curation and workflow triggers. Private repo — details on request.</p>
+                    <div class="tags"><span class="tag tag-bot">Telegram</span><span class="tag">Python</span><span class="tag">Automation</span></div>
+                    <div class="card-actions">
+                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private · GitHub</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Live SaaS & web apps</h2>
+            <p class="section-note">Production demos you can click right now.</p>
             <div class="grid">
                 <article class="card card-featured">
                     <div>
                         <h3>VaultSync</h3>
-                        <p>Turn ChatGPT & Claude exports into clean Obsidian markdown. OAuth, client-side parsing, production-ready.</p>
-                        <div class="tags">
-                            <span class="tag">Next.js</span><span class="tag">OAuth</span><span class="tag">SaaS</span>
-                        </div>
+                        <p>Turn ChatGPT & Claude exports into clean Obsidian markdown. OAuth, client-side parsing.</p>
+                        <div class="tags"><span class="tag">Next.js</span><span class="tag">OAuth</span><span class="tag">SaaS</span></div>
                     </div>
                     <div class="card-actions">
-                        <a class="btn btn-primary" href="https://vaultsync-zeta.vercel.app" target="_blank" rel="noopener">Open demo ↗</a>
+                        <a class="btn btn-primary" href="https://vaultsync-zeta.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+                        <a class="btn btn-ghost" href="https://github.com/Nakel-dev/vaultsync" target="_blank" rel="noopener">GitHub ↗</a>
                     </div>
                 </article>
                 <article class="card">
                     <h3>ScriptViral</h3>
-                    <p>AI-powered viral video script generator for content teams.</p>
+                    <p>AI viral video script generator for content teams.</p>
                     <div class="tags"><span class="tag">Next.js</span><span class="tag">Gemini</span></div>
                     <div class="card-actions">
-                        <a class="btn btn-ghost" href="https://scriptviral-peach.vercel.app/dashboard" target="_blank" rel="noopener">Open demo ↗</a>
+                        <a class="btn btn-ghost" href="https://scriptviral-peach.vercel.app/dashboard" target="_blank" rel="noopener">Live demo ↗</a>
+                        <a class="btn btn-ghost" href="https://github.com/Nakel-dev/scriptviral" target="_blank" rel="noopener">GitHub ↗</a>
                     </div>
                 </article>
                 <article class="card">
                     <h3>AttendPro</h3>
-                    <p>Multi-tenant staff attendance & leave management — web + desktop.</p>
+                    <p>Multi-tenant staff attendance & leave management — web + Electron desktop.</p>
                     <div class="tags"><span class="tag">Next.js</span><span class="tag">Supabase</span><span class="tag">Electron</span></div>
                     <div class="card-actions">
-                        <a class="btn btn-ghost" href="https://staff-attendance-system-tau.vercel.app/auth" target="_blank" rel="noopener">Open demo ↗</a>
+                        <a class="btn btn-ghost" href="https://staff-attendance-system-tau.vercel.app/auth" target="_blank" rel="noopener">Live demo ↗</a>
+                        <a class="btn btn-ghost" href="https://github.com/Nakel-dev/staff-attendance-system" target="_blank" rel="noopener">GitHub ↗</a>
                     </div>
                 </article>
-                <article class="card">
-                    <h3>WhatsApp Birthday Bot</h3>
-                    <p>Parse WhatsApp chat exports for birthdays — auto-send reminders on schedule. Chrome MV3 + Cloudflare Worker.</p>
-                    <div class="tags"><span class="tag">Chrome MV3</span><span class="tag">Gemini</span><span class="tag">Workers</span></div>
-                    <div class="card-actions">
-                        <a class="btn btn-ghost" href="https://github.com/Nakel-dev/whatsapp-birthday-bot" target="_blank" rel="noopener">View project ↗</a>
-                    </div>
-                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>All public projects</h2>
+            <p class="section-note">Full list on <a href="https://github.com/Nakel-dev" style="color:var(--text);">github.com/Nakel-dev</a> — updated as I ship.</p>
+            <div class="grid">
                 <article class="card">
                     <h3>SaveMyChat</h3>
-                    <p>Chrome extension to save and export AI chat conversations (Manifest V3).</p>
-                    <div class="tags"><span class="tag">Chrome MV3</span><span class="tag">Extension</span></div>
+                    <p>Chrome MV3 extension — save and export AI chat conversations.</p>
+                    <div class="tags"><span class="tag">Chrome MV3</span><span class="tag">JavaScript</span></div>
                     <div class="card-actions">
-                        <a class="btn btn-ghost" href="https://github.com/Nakel-dev/savemychat-browser-extension" target="_blank" rel="noopener">View project ↗</a>
+                        <a class="btn btn-ghost" href="https://github.com/Nakel-dev/savemychat-browser-extension" target="_blank" rel="noopener">GitHub ↗</a>
                     </div>
                 </article>
                 <article class="card">
                     <h3>Expense Tracker API</h3>
-                    <p>Full CRUD REST API with filtering, pagination, and SQLite.</p>
+                    <p>Full CRUD REST API — FastAPI, SQLite, filtering, pagination.</p>
                     <div class="tags"><span class="tag">FastAPI</span><span class="tag">Python</span></div>
                     <div class="card-actions">
-                        <a class="btn btn-ghost" href="https://github.com/Nakel-dev/expense-tracker-api" target="_blank" rel="noopener">View project ↗</a>
+                        <a class="btn btn-ghost" href="https://github.com/Nakel-dev/expense-tracker-api" target="_blank" rel="noopener">GitHub ↗</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <h3>Job Scraper Pipeline</h3>
+                    <p>Python pipeline with retry logic, deduplication, CSV/JSON export.</p>
+                    <div class="tags"><span class="tag">Python</span><span class="tag">Automation</span></div>
+                    <div class="card-actions">
+                        <a class="btn btn-ghost" href="https://github.com/Nakel-dev/job-scraper-pipeline" target="_blank" rel="noopener">GitHub ↗</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <h3>LeadCurator</h3>
+                    <p>Web app for lead analysis, discovery, and outreach campaign tools. FastAPI + Render.</p>
+                    <div class="tags"><span class="tag">FastAPI</span><span class="tag">Python</span></div>
+                    <div class="card-actions">
+                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private · GitHub</span>
+                    </div>
+                </article>
+                <article class="card">
+                    <h3>SlipLab</h3>
+                    <p>Development lab project — experiments and tooling.</p>
+                    <div class="tags"><span class="tag">Dev tools</span></div>
+                    <div class="card-actions">
+                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private · GitHub</span>
+                    </div>
+                </article>
+                <article class="card">
+                    <h3>Interview Copilot</h3>
+                    <p>AI-assisted interview preparation tool.</p>
+                    <div class="tags"><span class="tag">AI</span><span class="tag">FastAPI</span></div>
+                    <div class="card-actions">
+                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private · GitHub</span>
+                    </div>
+                </article>
+                <article class="card">
+                    <h3>WebSecure</h3>
+                    <p>Web security tooling for developers.</p>
+                    <div class="tags"><span class="tag">Security</span><span class="tag">HTML</span></div>
+                    <div class="card-actions">
+                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private · GitHub</span>
+                    </div>
+                </article>
+                <article class="card">
+                    <h3>Dropfolio</h3>
+                    <p>Turn an idea into a portfolio project quickly.</p>
+                    <div class="tags"><span class="tag">JavaScript</span></div>
+                    <div class="card-actions">
+                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private · GitHub</span>
                     </div>
                 </article>
             </div>
@@ -171,27 +262,30 @@
         <section>
             <h2>What I can build for you</h2>
             <div class="services">
-                <div class="service"><strong>Web apps & SaaS</strong><span>Full-stack products — auth, dashboards, billing-ready MVPs</span></div>
+                <div class="service"><strong>WhatsApp & Telegram bots</strong><span>Chat parsing, webhooks, LLM flows, scheduled messages</span></div>
+                <div class="service"><strong>Web apps & SaaS</strong><span>Full-stack products — auth, dashboards, MVPs</span></div>
                 <div class="service"><strong>Websites & landing pages</strong><span>Marketing sites, business pages, responsive UI</span></div>
                 <div class="service"><strong>Admin dashboards</strong><span>Internal tools, client portals, role-based access</span></div>
                 <div class="service"><strong>REST APIs & backends</strong><span>FastAPI, Python, databases, CRUD, integrations</span></div>
                 <div class="service"><strong>AI-powered apps</strong><span>LLM chatbots, content generators, smart workflows</span></div>
                 <div class="service"><strong>Chrome extensions</strong><span>Manifest V3 — productivity, capture, browser tools</span></div>
-                <div class="service"><strong>Desktop apps</strong><span>Electron apps alongside web (e.g. staff tools)</span></div>
-                <div class="service"><strong>Automation & pipelines</strong><span>Scrapers, data jobs, CSV/API workflows, bots</span></div>
+                <div class="service"><strong>Desktop apps</strong><span>Electron apps alongside web</span></div>
+                <div class="service"><strong>Automation & pipelines</strong><span>Scrapers, data jobs, CSV/API workflows</span></div>
                 <div class="service"><strong>Integrations</strong><span>OAuth, Supabase, third-party APIs, webhooks</span></div>
-                <div class="service"><strong>MVPs, fixes & features</strong><span>Idea → live product, or improve what you already have</span></div>
             </div>
         </section>
 
         <section>
             <h2>Work together</h2>
-            <p style="color: var(--muted); margin-bottom: 1rem;">Fixed-scope projects. Free 15-minute discovery call — no pitch deck.</p>
-            <a class="btn btn-primary" href="mailto:hello.nakel.dev@gmail.com?subject=Project%20inquiry">Email me</a>
+            <p style="color: var(--muted); margin-bottom: 1rem;">Fixed-scope projects. Free 15-minute discovery call.</p>
+            <div class="cta-row">
+                <a class="btn btn-primary" href="mailto:Akinlekanm@gmail.com?subject=Project%20inquiry">Email me</a>
+                <a class="btn btn-ghost" href="tel:+2348065715557">Call / WhatsApp</a>
+            </div>
         </section>
 
         <footer>
-            <p>© Nakel · <a href="https://github.com/Nakel-dev" target="_blank" rel="noopener">GitHub</a></p>
+            <p>© 2026 Makanjuola Akinlekan · <a href="https://github.com/Nakel-dev" target="_blank" rel="noopener">GitHub</a> · Ibadan, Nigeria</p>
         </footer>
     </div>
 </body>
