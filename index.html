@@ -84,6 +84,7 @@
         .card-actions { margin-top: auto; padding-top: 0.5rem; }
         .services { display: grid; gap: 0.75rem; }
         @media (min-width: 640px) { .services { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 900px) { .services { grid-template-columns: repeat(3, 1fr); } }
         .service {
             background: var(--surface); border: 1px solid var(--border);
             border-radius: 10px; padding: 1rem 1.15rem;
@@ -102,7 +103,7 @@
         <header>
             <div class="badge">Available for freelance & contract work</div>
             <h1>Nakel <span>— Developer</span></h1>
-            <p class="lead">I build web apps, admin dashboards, and AI tools. Next.js, Python, Supabase — shipped and deployed, not just tutorials.</p>
+            <p class="lead">Full-stack developer — web apps, SaaS, APIs, AI tools, extensions, and automation. Next.js, Python, Supabase, FastAPI — built and deployed, not just tutorials.</p>
             <div class="cta-row">
                 <a class="btn btn-primary" href="https://vaultsync-zeta.vercel.app" target="_blank" rel="noopener">View live demo ↗</a>
                 <a class="btn btn-ghost" href="https://github.com/Nakel-dev" target="_blank" rel="noopener">GitHub</a>
@@ -141,6 +142,14 @@
                     </div>
                 </article>
                 <article class="card">
+                    <h3>WhatsApp Birthday Bot</h3>
+                    <p>Parse WhatsApp chat exports for birthdays — auto-send reminders on schedule. Chrome MV3 + Cloudflare Worker.</p>
+                    <div class="tags"><span class="tag">Chrome MV3</span><span class="tag">Gemini</span><span class="tag">Workers</span></div>
+                    <div class="card-actions">
+                        <a class="btn btn-ghost" href="https://github.com/Nakel-dev/whatsapp-birthday-bot" target="_blank" rel="noopener">View project ↗</a>
+                    </div>
+                </article>
+                <article class="card">
                     <h3>SaveMyChat</h3>
                     <p>Chrome extension to save and export AI chat conversations (Manifest V3).</p>
                     <div class="tags"><span class="tag">Chrome MV3</span><span class="tag">Extension</span></div>
@@ -162,10 +171,16 @@
         <section>
             <h2>What I can build for you</h2>
             <div class="services">
-                <div class="service"><strong>Websites & dashboards</strong><span>Admin panels, internal tools, client portals</span></div>
-                <div class="service"><strong>AI integrations</strong><span>Chatbots, content tools, workflow automation</span></div>
-                <div class="service"><strong>Chrome extensions</strong><span>MV3 extensions for productivity & data capture</span></div>
-                <div class="service"><strong>MVPs & fixes</strong><span>Ship fast, fixed scope, clear deliverables</span></div>
+                <div class="service"><strong>Web apps & SaaS</strong><span>Full-stack products — auth, dashboards, billing-ready MVPs</span></div>
+                <div class="service"><strong>Websites & landing pages</strong><span>Marketing sites, business pages, responsive UI</span></div>
+                <div class="service"><strong>Admin dashboards</strong><span>Internal tools, client portals, role-based access</span></div>
+                <div class="service"><strong>REST APIs & backends</strong><span>FastAPI, Python, databases, CRUD, integrations</span></div>
+                <div class="service"><strong>AI-powered apps</strong><span>LLM chatbots, content generators, smart workflows</span></div>
+                <div class="service"><strong>Chrome extensions</strong><span>Manifest V3 — productivity, capture, browser tools</span></div>
+                <div class="service"><strong>Desktop apps</strong><span>Electron apps alongside web (e.g. staff tools)</span></div>
+                <div class="service"><strong>Automation & pipelines</strong><span>Scrapers, data jobs, CSV/API workflows, bots</span></div>
+                <div class="service"><strong>Integrations</strong><span>OAuth, Supabase, third-party APIs, webhooks</span></div>
+                <div class="service"><strong>MVPs, fixes & features</strong><span>Idea → live product, or improve what you already have</span></div>
             </div>
         </section>
 
