@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Makanjuola Akinlekan — Full-Stack & Bot Developer</title>
-    <meta name="description" content="Makanjuola Akinlekan (Nakel-dev). Web apps, WhatsApp/Telegram bots, AI tools, Chrome extensions. Ibadan, Nigeria.">
+    <meta name="description" content="Makanjuola Akinlekan (Nakel-dev). Done-for-you birthday reminder bots for WhatsApp, Telegram, Discord, SaaS setups, Chrome extensions, and automation. Order on Whop. Ibadan, Nigeria.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -62,6 +62,9 @@
         .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
         .btn-ghost:hover { border-color: var(--muted); }
         .btn-bot { border-color: rgba(168, 85, 247, 0.4); color: #d8b4fe; }
+        .btn-whop { background: #ff6b00; color: #fff; }
+        .btn-whop:hover { background: #e55f00; }
+        .done-note { color: var(--muted); font-size: 0.8125rem; margin-top: 0.35rem; }
         section { padding: 2.5rem 0; }
         section h2 {
             font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em;
@@ -112,13 +115,14 @@
             <div class="badge">Available for freelance & contract work</div>
             <h1>Makanjuola Akinlekan</h1>
             <p class="aka">Nakel-dev · Full-Stack & Bot Developer</p>
-            <p class="lead">I build web apps, SaaS, WhatsApp/Telegram bots, AI tools, Chrome extensions, and automation. Next.js, Python, FastAPI, Supabase, Cloudflare Workers — shipped and deployed.</p>
+            <p class="lead">I build and <strong style="color:var(--text);font-weight:500;">install these projects for you</strong> — birthday reminder bots (WhatsApp, Telegram, Discord), SaaS, Chrome extensions, APIs, and automation. Buy on Whop, send your details in Chat, delivery in 24–72 hours.</p>
             <div class="contact-bar">
                 <a href="mailto:Akinlekanm@gmail.com">Akinlekanm@gmail.com</a>
                 <a href="tel:+2348065715557">+234 806 571 5557</a>
                 <span>07911 Owode Housing Estate, Ibadan, Oyo State, Nigeria</span>
             </div>
             <div class="cta-row">
+                <a class="btn btn-whop" href="https://whop.com/naktech/" target="_blank" rel="noopener">Done-for-you store — Naktech ↗</a>
                 <a class="btn btn-primary" href="https://github.com/Nakel-dev" target="_blank" rel="noopener">GitHub: Nakel-dev ↗</a>
                 <a class="btn btn-ghost" href="https://vaultsync-zeta.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
             </div>
@@ -126,27 +130,40 @@
 
         <section>
             <h2>Bots & messaging</h2>
-            <p class="section-note">WhatsApp, Telegram, webhooks, LLM parsing, scheduled automation.</p>
+            <p class="section-note">Birthday reminders, curation bots, and custom automations for WhatsApp, Telegram, Discord, and webhooks. Every bot below — I deploy to your accounts.</p>
             <div class="grid">
                 <article class="card card-bot card-featured">
                     <div>
-                        <h3>WhatsApp Birthday Bot</h3>
-                        <p>Upload WhatsApp group chat exports — Gemini extracts birthdays — extension auto-sends scheduled messages on WhatsApp Web. Cloudflare Worker API with rate limiting.</p>
+                        <h3>Birthday Reminder Bot</h3>
+                        <p>Never miss a birthday again. I build automated reminder bots that send scheduled, personalized messages on <strong style="color:var(--text);font-weight:500;">WhatsApp</strong> (ship-ready today), plus <strong style="color:var(--text);font-weight:500;">Telegram, Discord</strong>, and other messaging platforms on request. Contact import, LLM message drafting (Gemini), Chrome extension + Cloudflare Worker — you own the deployment.</p>
                         <div class="tags">
-                            <span class="tag tag-bot">WhatsApp</span><span class="tag">Chrome MV3</span><span class="tag">Gemini</span><span class="tag">Workers</span>
+                            <span class="tag tag-bot">WhatsApp</span><span class="tag tag-bot">Telegram</span><span class="tag tag-bot">Discord</span><span class="tag">Chrome MV3</span><span class="tag">Gemini</span><span class="tag">Workers</span>
                         </div>
+                        <p class="done-note">WhatsApp setup is a fixed $50 package. Telegram/Discord/custom platforms — message me on Whop after checkout.</p>
                     </div>
                     <div class="card-actions">
-                        <a class="btn btn-primary" href="https://github.com/Nakel-dev/whatsapp-birthday-bot" target="_blank" rel="noopener">GitHub ↗</a>
+                        <a class="btn btn-whop" href="https://whop.com/naktech/whatsapp-birthday-bot-full-setup/" target="_blank" rel="noopener">WhatsApp setup — $50 ↗</a>
+                        <a class="btn btn-ghost btn-bot" href="https://whop.com/naktech/whatsapp-birthday-bot-care-plan/" target="_blank" rel="noopener">Care plan — $12/mo ↗</a>
+                        <a class="btn btn-ghost btn-bot" href="https://whop.com/naktech/birthday-reminder-telegram-discord-setup/" target="_blank" rel="noopener">Telegram / Discord — $75 ↗</a>
+                        <a class="btn btn-ghost" href="https://github.com/Nakel-dev/whatsapp-birthday-bot" target="_blank" rel="noopener">GitHub ↗</a>
                         <a class="btn btn-ghost btn-bot" href="https://whatsapp-birthday-bot-api.wabday-reminder.workers.dev" target="_blank" rel="noopener">Live API ↗</a>
                     </div>
                 </article>
                 <article class="card card-bot">
                     <h3>Twitter Telegram Curator</h3>
-                    <p>Telegram bot automation for content curation and workflow triggers. Private repo — details on request.</p>
+                    <p>Telegram bot that curates Twitter/X content, triggers workflows, and automates your posting pipeline. I configure the bot, webhooks, and LLM rules for your niche.</p>
                     <div class="tags"><span class="tag tag-bot">Telegram</span><span class="tag">Python</span><span class="tag">Automation</span></div>
                     <div class="card-actions">
-                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private · GitHub</span>
+                        <a class="btn btn-whop" href="https://whop.com/naktech/twitter-telegram-curator-setup/" target="_blank" rel="noopener">Get this done — $79 ↗</a>
+                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private repo</span>
+                    </div>
+                </article>
+                <article class="card card-bot">
+                    <h3>Custom WhatsApp / Telegram / Discord Bot</h3>
+                    <p>Need a bot that isn't listed here? Scheduled messages, group tools, LLM replies, webhooks — I scope it, build it, and hand you the keys.</p>
+                    <div class="tags"><span class="tag tag-bot">WhatsApp</span><span class="tag tag-bot">Telegram</span><span class="tag tag-bot">Discord</span><span class="tag">Custom</span></div>
+                    <div class="card-actions">
+                        <a class="btn btn-whop" href="https://whop.com/naktech/custom-messaging-bot-build/" target="_blank" rel="noopener">Request custom bot — $99 ↗</a>
                     </div>
                 </article>
             </div>
@@ -154,33 +171,36 @@
 
         <section>
             <h2>Live SaaS & web apps</h2>
-            <p class="section-note">Production demos you can click right now.</p>
+            <p class="section-note">Production demos — I can deploy a branded copy for your business (your domain, your Supabase, your branding).</p>
             <div class="grid">
                 <article class="card card-featured">
                     <div>
                         <h3>VaultSync</h3>
-                        <p>Turn ChatGPT & Claude exports into clean Obsidian markdown. OAuth, client-side parsing.</p>
+                        <p>Turn ChatGPT & Claude exports into clean Obsidian markdown. OAuth, client-side parsing. I set up the app on your Vercel + OAuth credentials so your team can sync chats to notes.</p>
                         <div class="tags"><span class="tag">Next.js</span><span class="tag">OAuth</span><span class="tag">SaaS</span></div>
                     </div>
                     <div class="card-actions">
-                        <a class="btn btn-primary" href="https://vaultsync-zeta.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+                        <a class="btn btn-whop" href="https://whop.com/naktech/vaultsync-full-setup/" target="_blank" rel="noopener">Get VaultSync setup — $99 ↗</a>
+                        <a class="btn btn-ghost" href="https://vaultsync-zeta.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
                         <a class="btn btn-ghost" href="https://github.com/Nakel-dev/vaultsync" target="_blank" rel="noopener">GitHub ↗</a>
                     </div>
                 </article>
                 <article class="card">
                     <h3>ScriptViral</h3>
-                    <p>AI viral video script generator for content teams.</p>
+                    <p>AI viral video script generator for content teams. I deploy your own instance with Gemini API, auth, and dashboard tuned to your niche.</p>
                     <div class="tags"><span class="tag">Next.js</span><span class="tag">Gemini</span></div>
                     <div class="card-actions">
+                        <a class="btn btn-whop" href="https://whop.com/naktech/scriptviral-full-setup/" target="_blank" rel="noopener">Get ScriptViral setup — $99 ↗</a>
                         <a class="btn btn-ghost" href="https://scriptviral-peach.vercel.app/dashboard" target="_blank" rel="noopener">Live demo ↗</a>
                         <a class="btn btn-ghost" href="https://github.com/Nakel-dev/scriptviral" target="_blank" rel="noopener">GitHub ↗</a>
                     </div>
                 </article>
                 <article class="card">
                     <h3>AttendPro</h3>
-                    <p>Multi-tenant staff attendance & leave management — web + Electron desktop.</p>
+                    <p>Multi-tenant staff attendance & leave management — web + Electron desktop. I configure your org, roles, Supabase, and optional desktop app for your HR team.</p>
                     <div class="tags"><span class="tag">Next.js</span><span class="tag">Supabase</span><span class="tag">Electron</span></div>
                     <div class="card-actions">
+                        <a class="btn btn-whop" href="https://whop.com/naktech/attendpro-full-setup/" target="_blank" rel="noopener">Get AttendPro setup — $149 ↗</a>
                         <a class="btn btn-ghost" href="https://staff-attendance-system-tau.vercel.app/auth" target="_blank" rel="noopener">Live demo ↗</a>
                         <a class="btn btn-ghost" href="https://github.com/Nakel-dev/staff-attendance-system" target="_blank" rel="noopener">GitHub ↗</a>
                     </div>
@@ -190,70 +210,78 @@
 
         <section>
             <h2>All public projects</h2>
-            <p class="section-note">Full list on <a href="https://github.com/Nakel-dev" style="color:var(--text);">github.com/Nakel-dev</a> — updated as I ship.</p>
+            <p class="section-note">Full list on <a href="https://github.com/Nakel-dev" style="color:var(--text);">github.com/Nakel-dev</a>. Don't see your use case? <a href="https://whop.com/naktech/" style="color:var(--text);" target="_blank" rel="noopener">Message me on Whop</a> — I adapt any of these for your stack.</p>
             <div class="grid">
                 <article class="card">
                     <h3>SaveMyChat</h3>
-                    <p>Chrome MV3 extension — save and export AI chat conversations.</p>
+                    <p>Chrome MV3 extension — save and export AI chat conversations. I package and configure it for your team or white-label it.</p>
                     <div class="tags"><span class="tag">Chrome MV3</span><span class="tag">JavaScript</span></div>
                     <div class="card-actions">
+                        <a class="btn btn-whop" href="https://whop.com/naktech/savemychat-extension-setup/" target="_blank" rel="noopener">Get extension setup — $50 ↗</a>
                         <a class="btn btn-ghost" href="https://github.com/Nakel-dev/savemychat-browser-extension" target="_blank" rel="noopener">GitHub ↗</a>
                     </div>
                 </article>
                 <article class="card">
                     <h3>Expense Tracker API</h3>
-                    <p>Full CRUD REST API — FastAPI, SQLite, filtering, pagination.</p>
+                    <p>Full CRUD REST API — FastAPI, SQLite, filtering, pagination. I deploy on your server with docs and auth wired up.</p>
                     <div class="tags"><span class="tag">FastAPI</span><span class="tag">Python</span></div>
                     <div class="card-actions">
+                        <a class="btn btn-whop" href="https://whop.com/naktech/expense-tracker-api-deploy/" target="_blank" rel="noopener">Get API deployed — $59 ↗</a>
                         <a class="btn btn-ghost" href="https://github.com/Nakel-dev/expense-tracker-api" target="_blank" rel="noopener">GitHub ↗</a>
                     </div>
                 </article>
                 <article class="card">
                     <h3>Job Scraper Pipeline</h3>
-                    <p>Python pipeline with retry logic, deduplication, CSV/JSON export.</p>
+                    <p>Python pipeline with retry logic, deduplication, CSV/JSON export. I tune sources, schedules, and delivery for your job board or agency.</p>
                     <div class="tags"><span class="tag">Python</span><span class="tag">Automation</span></div>
                     <div class="card-actions">
+                        <a class="btn btn-whop" href="https://whop.com/naktech/job-scraper-pipeline-setup/" target="_blank" rel="noopener">Get pipeline setup — $79 ↗</a>
                         <a class="btn btn-ghost" href="https://github.com/Nakel-dev/job-scraper-pipeline" target="_blank" rel="noopener">GitHub ↗</a>
                     </div>
                 </article>
                 <article class="card">
                     <h3>LeadCurator</h3>
-                    <p>Web app for lead analysis, discovery, and outreach campaign tools. FastAPI + Render.</p>
+                    <p>Web app for lead analysis, discovery, and outreach campaign tools. FastAPI + Render. I deploy your private instance with your data sources.</p>
                     <div class="tags"><span class="tag">FastAPI</span><span class="tag">Python</span></div>
                     <div class="card-actions">
-                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private · GitHub</span>
+                        <a class="btn btn-whop" href="https://whop.com/naktech/leadcurator-full-setup/" target="_blank" rel="noopener">Get LeadCurator setup — $99 ↗</a>
+                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private repo</span>
                     </div>
                 </article>
                 <article class="card">
                     <h3>SlipLab</h3>
-                    <p>Development lab project — experiments and tooling.</p>
-                    <div class="tags"><span class="tag">Dev tools</span></div>
+                    <p>SportyBet slip improver and builder — analyze, refine, and structure betting slips. Separate Whop store for betting tools (gambling-adjacent; 18+).</p>
+                    <div class="tags"><span class="tag">SportyBet</span><span class="tag">Python</span><span class="tag">Render</span></div>
                     <div class="card-actions">
-                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private · GitHub</span>
+                        <a class="btn btn-whop" href="https://whop.com/joined/sliplab-5cfd/" target="_blank" rel="noopener">SlipLab on Whop ↗</a>
+                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private repo</span>
                     </div>
                 </article>
                 <article class="card">
                     <h3>Interview Copilot</h3>
-                    <p>AI-assisted interview preparation tool.</p>
+                    <p>AI-assisted interview preparation — mock questions, feedback, and study flows. I set up your branded version with your LLM keys.</p>
                     <div class="tags"><span class="tag">AI</span><span class="tag">FastAPI</span></div>
                     <div class="card-actions">
-                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private · GitHub</span>
+                        <a class="btn btn-whop" href="https://whop.com/naktech/interview-copilot-full-setup/" target="_blank" rel="noopener">Get Interview Copilot — $99 ↗</a>
+                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private repo</span>
                     </div>
                 </article>
                 <article class="card">
                     <h3>WebSecure</h3>
-                    <p>Web security tooling for developers.</p>
+                    <p>Web security tooling for developers — headers, checks, and hardening workflows. I integrate into your CI or internal toolkit.</p>
                     <div class="tags"><span class="tag">Security</span><span class="tag">HTML</span></div>
                     <div class="card-actions">
-                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private · GitHub</span>
+                        <a class="btn btn-whop" href="https://whop.com/naktech/websecure-full-setup/" target="_blank" rel="noopener">Get WebSecure setup — $49 ↗</a>
+                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private repo</span>
                     </div>
                 </article>
                 <article class="card">
                     <h3>Dropfolio</h3>
-                    <p>Turn an idea into a portfolio project quickly.</p>
+                    <p>Turn an idea into a portfolio project quickly — landing page + project shell. I ship yours in days, not weeks.</p>
                     <div class="tags"><span class="tag">JavaScript</span></div>
                     <div class="card-actions">
-                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private · GitHub</span>
+                        <a class="btn btn-whop" href="https://whop.com/naktech/dropfolio-site-setup/" target="_blank" rel="noopener">Get your Dropfolio — $69 ↗</a>
+                        <span class="btn btn-ghost" style="opacity:0.7;cursor:default;">Private repo</span>
                     </div>
                 </article>
             </div>
@@ -261,9 +289,10 @@
 
         <section>
             <h2>What I can build for you</h2>
+            <p class="section-note">Same skills behind every project above — order through <a href="https://whop.com/naktech/" style="color:var(--text);" target="_blank" rel="noopener">Naktech on Whop</a> and tell me which service you need in Chat.</p>
             <div class="services">
-                <div class="service"><strong>WhatsApp & Telegram bots</strong><span>Chat parsing, webhooks, LLM flows, scheduled messages</span></div>
-                <div class="service"><strong>Web apps & SaaS</strong><span>Full-stack products — auth, dashboards, MVPs</span></div>
+                <div class="service"><strong>WhatsApp, Telegram & Discord bots</strong><span>Birthday reminders, curation, webhooks, LLM flows, scheduled messages</span></div>
+                <div class="service"><strong>Web apps & SaaS</strong><span>Full-stack products — auth, dashboards, MVPs deployed to your infra</span></div>
                 <div class="service"><strong>Websites & landing pages</strong><span>Marketing sites, business pages, responsive UI</span></div>
                 <div class="service"><strong>Admin dashboards</strong><span>Internal tools, client portals, role-based access</span></div>
                 <div class="service"><strong>REST APIs & backends</strong><span>FastAPI, Python, databases, CRUD, integrations</span></div>
@@ -277,9 +306,10 @@
 
         <section>
             <h2>Work together</h2>
-            <p style="color: var(--muted); margin-bottom: 1rem;">Fixed-scope projects. Free 15-minute discovery call.</p>
+            <p style="color: var(--muted); margin-bottom: 1rem;">Fixed-scope installs on Whop. Pick a product, pay, message me in Chat with your requirements — delivery in 24–72 hours. Free 15-minute discovery call for custom scopes.</p>
             <div class="cta-row">
-                <a class="btn btn-primary" href="mailto:Akinlekanm@gmail.com?subject=Project%20inquiry">Email me</a>
+                <a class="btn btn-whop" href="https://whop.com/naktech/" target="_blank" rel="noopener">Shop on Whop — Naktech ↗</a>
+                <a class="btn btn-primary" href="mailto:Akinlekanm@gmail.com?subject=Done-for-you%20project%20inquiry">Email me</a>
                 <a class="btn btn-ghost" href="tel:+2348065715557">Call / WhatsApp</a>
             </div>
         </section>
