@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Book a time</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d0c0b;
+            --card: #171513;
+            --ink: #f6f1e8;
+            --muted: #a39a8e;
+            --line: rgba(246, 241, 232, 0.1);
+            --accent: #e4b56a;
+            --accent-ink: #1a140c;
+            --ok: #b8e0b8;
+            --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "DM Sans", system-ui, sans-serif;
+            background:
+                radial-gradient(900px 500px at 10% -10%, rgba(228, 181, 106, 0.16), transparent 50%),
+                radial-gradient(700px 400px at 100% 0%, rgba(255, 255, 255, 0.04), transparent 45%),
+                var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            line-height: 1.45;
+        }
+        button, input, textarea, select { font: inherit; color: inherit; }
+        button { cursor: pointer; }
+        button:active { transform: scale(0.97); }
+        .shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+        .brand {
+            display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .brand small { color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.68rem; }
+        .brand strong { font-family: Fraunces, Georgia, serif; font-size: 1.15rem; font-weight: 650; }
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .hero { padding: 1.6rem 1.5rem 0.4rem; }
+        h1 {
+            font-family: Fraunces, Georgia, serif;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 650;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            max-width: 16ch;
+        }
+        .lede { color: var(--muted); margin-top: 0.65rem; max-width: 42ch; }
+        .when {
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.4rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(228, 181, 106, 0.12);
+            color: var(--accent);
+            font-size: 0.86rem;
+            font-weight: 500;
+        }
+        .grid {
+            display: grid;
+            gap: 1.25rem;
+            padding: 1.3rem 1.4rem 1.5rem;
+        }
+        @media (min-width: 860px) {
+            .grid.book { grid-template-columns: 1.1fr 0.9fr; align-items: start; }
+        }
+        .cal, .clock-card, .form-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 1rem;
+        }
+        .cal-head, .clock-head {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+        .cal-head h2, .clock-head h2 { font-size: 0.95rem; font-weight: 600; }
+        .nav {
+            width: 34px; height: 34px; border-radius: 50%;
+            border: 1px solid var(--line); background: transparent; color: var(--ink);
+        }
+        .dow, .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.2rem; }
+        .dow span, .day {
+            text-align: center; font-size: 0.72rem; color: var(--muted); padding: 0.35rem 0;
+        }
+        .day {
+            height: 38px; border: 0; border-radius: 11px; background: transparent; color: var(--ink); font-size: 0.86rem;
+        }
+        .day:hover:not(:disabled) { background: rgba(255,255,255,0.06); }
+        .day.on { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+        .day.today:not(.on) { box-shadow: inset 0 0 0 1px var(--accent); }
+        .day:disabled { opacity: 0.28; cursor: default; }
+        .clock-wrap { display: grid; justify-items: center; gap: 0.8rem; }
+        .face {
+            width: min(240px, 70vw); aspect-ratio: 1;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 45%, #2a2622, #12100e 72%);
+            position: relative;
+            box-shadow: inset 0 0 0 1px var(--line), 0 12px 30px rgba(0,0,0,0.35);
+        }
+        .hand {
+            position: absolute; left: 50%; top: 50%;
+            width: 2px; height: 32%;
+            background: var(--accent);
+            transform-origin: 50% 0;
+            border-radius: 2px;
+            pointer-events: none;
+        }
+        .hub {
+            position: absolute; left: 50%; top: 50%; width: 10px; height: 10px;
+            background: var(--accent); border-radius: 50%; transform: translate(-50%, -50%);
+        }
+        .tick {
+            position: absolute; left: 50%; top: 50%;
+            width: 28px; height: 28px; margin: -14px;
+            border: 0; border-radius: 50%; background: transparent; color: var(--ink);
+            font-size: 0.78rem; font-weight: 600;
+        }
+        .tick.on { background: var(--accent); color: var(--accent-ink); }
+        .ampm { display: flex; gap: 0.4rem; }
+        .ampm button, .mode {
+            border: 1px solid var(--line); background: transparent; color: var(--muted);
+            border-radius: 999px; padding: 0.35rem 0.75rem; font-size: 0.8rem;
+        }
+        .ampm button.on, .mode.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+        .digital {
+            font-family: Fraunces, Georgia, serif;
+            font-size: 2rem;
+            letter-spacing: -0.03em;
+        }
+        label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.28rem; }
+        input, textarea {
+            width: 100%;
+            background: #0f0e0c;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 0.7rem 0.8rem;
+            outline: none;
+        }
+        input:focus, textarea:focus { border-color: var(--accent); }
+        textarea { min-height: 84px; resize: vertical; }
+        .two { display: grid; gap: 0.65rem; }
+        @media (min-width: 560px) { .two { grid-template-columns: 1fr 1fr; } }
+        .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.85rem; }
+        .chip {
+            border: 1px solid var(--line); background: transparent; color: var(--ink);
+            border-radius: 999px; padding: 0.4rem 0.7rem; font-size: 0.8rem;
+        }
+        .chip.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+        .btn {
+            margin-top: 0.85rem;
+            width: 100%;
+            border: 0;
+            border-radius: 14px;
+            background: var(--accent);
+            color: var(--accent-ink);
+            font-weight: 700;
+            padding: 0.9rem 1rem;
+        }
+        .err { color: #f0c27a; font-size: 0.82rem; min-height: 1.15em; margin-top: 0.45rem; }
+        .done {
+            display: none;
+            padding: 2rem 1.4rem 2.2rem;
+            text-align: center;
+        }
+        .done.show { display: block; }
+        .done h2 {
+            font-family: Fraunces, Georgia, serif;
+            font-size: 2rem;
+            margin: 0.4rem 0 0.5rem;
+        }
+        .done p { color: var(--muted); }
+        .note { color: var(--muted); font-size: 0.75rem; text-align: center; padding: 0 1.4rem 1.3rem; }
+        .missing { padding: 4rem 1.5rem; text-align: center; }
+        .hidden { display: none !important; }
+        .site-nav {
+            display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 1rem 1.4rem 0;
+        }
+        .site-nav button {
+            border: 1px solid var(--line); background: transparent; color: var(--ink);
+            border-radius: 999px; padding: 0.4rem 0.75rem; font-size: 0.8rem;
+        }
+        .cards { display: grid; gap: 0.65rem; padding: 0 1.4rem; }
+        @media (min-width: 640px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+        .scard {
+            background: rgba(255,255,255,0.03); border: 1px solid var(--line);
+            border-radius: 16px; padding: 1rem; text-align: left;
+        }
+        .scard strong { display: block; margin-bottom: 0.25rem; }
+        .scard span { color: var(--muted); font-size: 0.82rem; }
+        .cta-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+        .cta-row .btn { width: auto; margin-top: 0; padding: 0.7rem 1rem; }
+        .ghost {
+            background: transparent; color: var(--ink);
+            box-shadow: inset 0 0 0 1px var(--line);
+        }
+        .pack {
+            padding: 0 1.4rem 1.2rem;
+        }
+        .pack h3 {
+            font-family: Fraunces, Georgia, serif;
+            font-size: 1.25rem;
+            margin: 1.4rem 0 0.45rem;
+        }
+        .pack .lede { margin-bottom: 0.7rem; }
+        @media (prefers-reduced-motion: reduce) {
+            button:active { transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <div class="brand">
+            <strong id="bizName">Booking</strong>
+            <small>Live example</small>
+        </div>
+        <div class="panel" id="app"></div>
+    </div>
+    <script>
+        function esc(v) {
+            return String(v == null ? "" : v)
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+        function titleCase(slug) {
+            return String(slug || "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim()
+                .replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+        }
+        function param(name) {
+            var raw = new URLSearchParams(location.search).get(name);
+            if (!raw) return "";
+            try { return decodeURIComponent(raw.replace(/\+/g, " ")); } catch (e) { return raw; }
+        }
+        function parseRoute() {
+            var parts = location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+            if (parts[0] === "d" && parts[1]) {
+                return { type: (parts[1] || "booking").toLowerCase().replace(/-/g, "_"), city: titleCase(parts[2] || ""), slug: parts[3] || "" };
+            }
+            return { type: (param("type") || "booking").toLowerCase(), city: param("city"), slug: "" };
+        }
+
+        var route = parseRoute();
+        var aliases = {
+            site: "website", broken: "website", no_website: "website",
+            landing: "website", nowebsite: "website", afterhours: "after_hours"
+        };
+        var type = aliases[route.type] || route.type;
+        var biz = param("biz") || titleCase(route.slug);
+        var city = param("city") || route.city;
+        var name = param("name") || (biz ? biz.split(" ")[0] : "");
+        var services = (param("svc") || param("s") || "Consultation,Follow-up").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+        var slugHint = (route.slug + " " + biz).toLowerCase();
+        if (services.length <= 2 && services[0] === "Consultation") {
+            if (/groom|pooch|dog|pet/.test(slugHint)) {
+                services = ["Full groom", "Bath & brush", "Nail trim"];
+            } else if (/barber|barbershop|fade/.test(slugHint)) {
+                services = ["Skin fade", "Beard trim", "Kids cut"];
+            } else if (/photo|wedding|portrait/.test(slugHint)) {
+                services = ["Portrait session", "Wedding day", "Mini shoot"];
+            }
+        }
+        var app = document.getElementById("app");
+        document.getElementById("bizName").textContent = biz || "Booking";
+        document.title = biz || "Book a time";
+
+        if (!biz) {
+            app.innerHTML = '<div class="missing"><h1>Need a short link</h1><p class="lede">/d/booking/leeds/business-name</p></div>';
+        } else {
+            var isSite = type === "website";
+            var needsTime = type === "booking" || type === "reminders" || isSite;
+            var now = new Date();
+            var state = {
+                viewY: now.getFullYear(),
+                viewM: now.getMonth(),
+                date: null,
+                hour: 11,
+                minute: 0,
+                pm: true,
+                clockMode: "hour",
+                service: services[0] || "Consultation"
+            };
+
+            function heading() {
+                return {
+                    booking: "Pick a day. Pick a time.",
+                    quote: "Get a price without the phone tag.",
+                    after_hours: "Leave it now. They see it in the morning.",
+                    callback: "Missed the call? Send the text-back.",
+                    website: "A site that actually works.",
+                    contact: "Every button does something.",
+                    reminders: "Remind them before they forget."
+                }[type] || "A clearer next step.";
+            }
+
+            function fmtWhen() {
+                if (!state.date) return "Choose a date and a time";
+                var h = state.hour % 12; if (h === 0) h = 12;
+                var m = String(state.minute).padStart(2, "0");
+                var ap = state.pm ? "PM" : "AM";
+                return state.date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) + " · " + h + ":" + m + " " + ap;
+            }
+
+            function clockAngle() {
+                if (state.clockMode === "hour") {
+                    var h = state.hour % 12;
+                    return h * 30;
+                }
+                return state.minute * 6;
+            }
+
+            function renderClockTicks() {
+                var html = "";
+                var count = 12;
+                for (var i = 0; i < count; i++) {
+                    var val = state.clockMode === "hour" ? (i === 0 ? 12 : i) : i * 5;
+                    var selected = state.clockMode === "hour"
+                        ? ((state.hour % 12) || 12) === val
+                        : state.minute === val;
+                    var ang = i * 30;
+                    var x = 50 + 38 * Math.sin(ang * Math.PI / 180);
+                    var y = 50 - 38 * Math.cos(ang * Math.PI / 180);
+                    html += '<button type="button" class="tick' + (selected ? " on" : "") + '" data-tick="' + val + '" style="left:' + x + '%;top:' + y + '%">' + (state.clockMode === "hour" ? val : String(val).padStart(2, "0")) + "</button>";
+                }
+                return html;
+            }
+
+            function renderCal() {
+                var first = new Date(state.viewY, state.viewM, 1);
+                var start = first.getDay();
+                var days = new Date(state.viewY, state.viewM + 1, 0).getDate();
+                var title = first.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+                var cells = "";
+                var i;
+                for (i = 0; i < start; i++) cells += "<span></span>";
+                var today = new Date(); today.setHours(0,0,0,0);
+                for (i = 1; i <= days; i++) {
+                    var d = new Date(state.viewY, state.viewM, i);
+                    var past = d < today;
+                    var on = state.date && d.getTime() === state.date.getTime();
+                    var isToday = d.getTime() === today.getTime();
+                    cells += '<button type="button" class="day' + (on ? " on" : "") + (isToday ? " today" : "") + '" data-day="' + i + '"' + (past ? " disabled" : "") + ">" + i + "</button>";
+                }
+                return { title: title, cells: cells };
+            }
+
+            function snapForm() {
+                var ids = ["cust", "phone", "details", "need", "area", "qdetails", "adetails", "cback"];
+                var out = {};
+                ids.forEach(function (id) {
+                    var el = document.getElementById(id);
+                    out[id] = el ? el.value : "";
+                });
+                return out;
+            }
+            function restoreForm(saved) {
+                if (!saved) return;
+                Object.keys(saved).forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el && saved[id]) el.value = saved[id];
+                });
+            }
+            function paint() {
+                var saved = snapForm();
+                var cal = renderCal();
+                var timeBlock = needsTime ? (
+                    '<div class="cal"><div class="cal-head"><button class="nav" type="button" id="prev" aria-label="Previous month">‹</button><h2 id="monthTitle">' + esc(cal.title) + '</h2><button class="nav" type="button" id="next" aria-label="Next month">›</button></div><div class="dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="days" id="days">' + cal.cells + "</div></div>" +
+                    '<div class="clock-card"><div class="clock-head"><h2>Clock</h2><div class="ampm"><button type="button" class="mode' + (state.clockMode === "hour" ? " on" : "") + '" data-mode="hour">Hour</button><button type="button" class="mode' + (state.clockMode === "minute" ? " on" : "") + '" data-mode="minute">Min</button></div></div><div class="clock-wrap"><div class="digital" id="digital">' + esc(fmtWhen()) + '</div><div class="face" id="face"><div class="hand" id="hand" style="transform:rotate(' + clockAngle() + 'deg)"></div><div class="hub"></div>' + renderClockTicks() + '</div><div class="ampm"><button type="button" data-ap="am"' + (!state.pm ? ' class="on"' : "") + '>AM</button><button type="button" data-ap="pm"' + (state.pm ? ' class="on"' : "") + '>PM</button></div></div></div>'
+                ) : "";
+
+                var extra = "";
+                if (type === "quote") {
+                    extra = '<div class="two"><div><label for="need">What do you need?</label><input id="need" required value="' + esc(services[0] || "") + '"></div><div><label for="area">Area</label><input id="area" required value="' + esc(city) + '"></div></div><label for="details">Details</label><textarea id="details" required>Please send a price and the next available date.</textarea>';
+                } else if (type === "contact" || type === "after_hours" || isSite) {
+                    extra = '<label for="details">Message</label><textarea id="details" required placeholder="What do you need?"></textarea>';
+                } else if (type === "callback") {
+                    extra = '<p class="lede">We text: “Sorry we missed you — reply 1 to book or 2 for a callback from ' + esc(biz) + '.”</p><label for="cback">Caller number</label><input id="cback" placeholder="07…">';
+                }
+
+                var goLabel = {
+                    quote: "Send quote request",
+                    callback: "Send text-back",
+                    reminders: "Send reminder",
+                    contact: "Send message",
+                    website: "Send message",
+                    after_hours: "Leave a message",
+                    booking: "Hold this time"
+                }[type] || "Send";
+
+                var note = isSite
+                    ? "Full package: working site, booking calendar, quotes, contact, after-hours, missed-call text-back, and reminders."
+                    : needsTime
+                    ? "Full calendar and clock — pick any future day and time."
+                    : "This form submits. Nothing is a dead end.";
+
+                var siteTop = isSite
+                    ? '<div class="site-nav">' +
+                      '<button type="button" data-jump="services">Services</button>' +
+                      '<button type="button" data-jump="book">Book</button>' +
+                      '<button type="button" data-jump="quote">Quote</button>' +
+                      '<button type="button" data-jump="contact">Contact</button>' +
+                      '<button type="button" data-jump="after">After hours</button>' +
+                      '<button type="button" data-jump="callback">Missed call</button>' +
+                      '<button type="button" data-jump="remind">Reminders</button></div>' +
+                      '<div class="hero"><h1>' + esc(biz) + '</h1><p class="lede">' + (city ? esc(city) + ". " : "") + "The full package — a site plus booking, quotes, contact, after-hours, missed-call text-back, and reminders. Every button works.</p>" +
+                      '<div class="cta-row"><button class="btn" type="button" data-jump="book">Book a time</button><button class="btn ghost" type="button" data-jump="quote">Get a quote</button></div></div>' +
+                      '<div class="cards" id="services">' + services.slice(0, 3).map(function (s) {
+                          return '<button type="button" class="scard" data-svc="' + esc(s) + '"><strong>' + esc(s) + '</strong><span>Tap — this button works.</span></button>';
+                      }).join("") + "</div>"
+                    : '<div class="hero"><h1>' + esc(heading()) + '</h1><p class="lede">' + esc(biz) + (city ? " in " + esc(city) : "") + (name ? " — hello " + esc(name) : "") + '.</p>' +
+                      (needsTime ? '<div class="when" id="when">' + esc(fmtWhen()) + "</div>" : "") + "</div>";
+
+                var ident = '<div class="two"><div><label for="cust">Your name</label><input id="cust" required></div><div><label for="phone">Phone or email</label><input id="phone" required></div></div>';
+                var pack = "";
+                if (isSite) {
+                    pack =
+                        '<div class="pack"><div class="form-card"><p class="lede">Fill these once — every button below uses them.</p>' + ident + '<div class="chips" id="chips"></div></div></div>' +
+                        '<div class="pack" id="book"><h3>Online booking</h3><p class="lede">Calendar and clock — no “please call us”.</p></div>' +
+                        '<div class="grid book">' + timeBlock + "</div>" +
+                        '<div class="pack"><button class="btn" type="button" id="go">Hold this booking</button></div>' +
+                        '<div class="pack" id="quote"><h3>Online quotes</h3><div class="form-card"><div class="two"><div><label for="need">What do you need?</label><input id="need" value="' + esc(services[0] || "") + '"></div><div><label for="area">Area</label><input id="area" value="' + esc(city) + '"></div></div><label for="qdetails">Details</label><textarea id="qdetails">Please send a price.</textarea><button class="btn" type="button" data-pack="quote">Send quote request</button></div></div>' +
+                        '<div class="pack" id="contact"><h3>Contact that works</h3><div class="form-card"><label for="details">Message</label><textarea id="details" placeholder="What do you need?"></textarea><button class="btn" type="button" data-pack="contact">Send message</button></div></div>' +
+                        '<div class="pack" id="after"><h3>After hours</h3><div class="form-card"><p class="lede">Closed? The enquiry is still captured.</p><label for="adetails">Night message</label><textarea id="adetails" placeholder="Need someone tomorrow morning."></textarea><button class="btn" type="button" data-pack="after">Leave after-hours message</button></div></div>' +
+                        '<div class="pack" id="callback"><h3>Missed-call text-back</h3><div class="form-card"><p class="lede">“Sorry we missed you — reply 1 to book or 2 for a callback from ' + esc(biz) + '.”</p><label for="cback">Caller number</label><input id="cback" placeholder="07…"><button class="btn" type="button" data-pack="callback">Send the text-back</button></div></div>' +
+                        '<div class="pack" id="remind"><h3>Appointment reminders</h3><div class="form-card"><p class="lede">Uses the date and time you picked above.</p><button class="btn" type="button" data-pack="remind">Send reminder</button></div></div>';
+                }
+
+                var singleForm = isSite ? "" : (
+                    '<div class="grid' + (needsTime ? " book" : "") + '" id="contact">' + timeBlock +
+                    '<div class="form-card" id="quote"><div class="chips" id="chips"></div>' + extra +
+                    '<div class="two" style="margin-top:.75rem"><div><label for="cust">Your name</label><input id="cust" required></div><div><label for="phone">Phone or email</label><input id="phone" required></div></div>' +
+                    '<button class="btn" type="button" id="go">' + goLabel + '</button><p class="err" id="err"></p></div></div>'
+                );
+
+                app.innerHTML =
+                    '<div id="flow">' + siteTop + pack + singleForm +
+                    (isSite ? '<p class="err" id="err"></p>' : "") +
+                    '<p class="note">' + note + "</p></div>" +
+                    '<div class="done" id="done"></div>';
+
+                var chips = document.getElementById("chips");
+                chips.innerHTML = services.map(function (s, i) {
+                    return '<button type="button" class="chip' + (s === state.service ? " on" : "") + '" data-svc="' + esc(s) + '">' + esc(s) + "</button>";
+                }).join("");
+                bind();
+                restoreForm(saved);
+            }
+
+            function bind() {
+                var prev = document.getElementById("prev");
+                var next = document.getElementById("next");
+                if (prev) prev.onclick = function () { state.viewM--; if (state.viewM < 0) { state.viewM = 11; state.viewY--; } paint(); };
+                if (next) next.onclick = function () { state.viewM++; if (state.viewM > 11) { state.viewM = 0; state.viewY++; } paint(); };
+                var days = document.getElementById("days");
+                if (days) days.onclick = function (e) {
+                    var b = e.target.closest("[data-day]");
+                    if (!b || b.disabled) return;
+                    state.date = new Date(state.viewY, state.viewM, Number(b.getAttribute("data-day")));
+                    paint();
+                };
+                app.querySelectorAll("[data-mode]").forEach(function (b) {
+                    b.onclick = function () { state.clockMode = b.getAttribute("data-mode"); paint(); };
+                });
+                app.querySelectorAll("[data-ap]").forEach(function (b) {
+                    b.onclick = function () { state.pm = b.getAttribute("data-ap") === "pm"; paint(); };
+                });
+                app.querySelectorAll("[data-tick]").forEach(function (b) {
+                    b.onclick = function () {
+                        var v = Number(b.getAttribute("data-tick"));
+                        if (state.clockMode === "hour") {
+                            if (v === 12) state.hour = state.pm ? 12 : 0;
+                            else state.hour = state.pm ? v + 12 : v;
+                            state.clockMode = "minute";
+                        } else {
+                            state.minute = v;
+                        }
+                        paint();
+                    };
+                });
+                app.querySelectorAll("[data-svc]").forEach(function (b) {
+                    b.onclick = function () {
+                        state.service = b.getAttribute("data-svc");
+                        app.querySelectorAll("[data-svc]").forEach(function (c) { c.classList.toggle("on", c === b); });
+                    };
+                });
+                var go = document.getElementById("go");
+                if (go) go.onclick = function () { submit(isSite ? "book" : type); };
+                app.querySelectorAll("[data-pack]").forEach(function (b) {
+                    b.onclick = function () { submit(b.getAttribute("data-pack")); };
+                });
+                app.querySelectorAll("[data-jump]").forEach(function (b) {
+                    b.onclick = function () {
+                        var el = document.getElementById(b.getAttribute("data-jump"));
+                        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                    };
+                });
+                app.querySelectorAll(".scard[data-svc]").forEach(function (b) {
+                    b.onclick = function () {
+                        state.service = b.getAttribute("data-svc");
+                        app.querySelectorAll("[data-svc]").forEach(function (c) { c.classList.toggle("on", c === b); });
+                        var q = document.getElementById("quote");
+                        if (q) q.scrollIntoView({ behavior: "smooth", block: "start" });
+                    };
+                });
+            }
+
+            function submit(kind) {
+                kind = kind || type;
+                var err = document.getElementById("err");
+                var cust = (document.getElementById("cust") || {}).value || "";
+                var phone = (document.getElementById("phone") || {}).value || (document.getElementById("cback") || {}).value || "";
+                if (err) err.textContent = "";
+                if ((kind === "book" || kind === "booking" || kind === "remind" || kind === "reminders") && !state.date) {
+                    if (err) err.textContent = "Pick a date on the calendar first.";
+                    var book = document.getElementById("book");
+                    if (book) book.scrollIntoView({ behavior: "smooth" });
+                    return;
+                }
+                if (kind !== "callback" && (!cust.trim() || !((document.getElementById("phone") || {}).value || "").trim())) {
+                    if (err) err.textContent = "Add your name and a way to reach you first.";
+                    return;
+                }
+                var caller = ((document.getElementById("cback") || {}).value || (document.getElementById("phone") || {}).value || "").trim();
+                if (kind === "callback" && !caller) {
+                    if (err) err.textContent = "Add the caller number.";
+                    return;
+                }
+                document.getElementById("flow").classList.add("hidden");
+                document.querySelector(".note") && document.querySelector(".note").classList.add("hidden");
+                var done = document.getElementById("done");
+                var lines = {
+                    book: esc(cust) + " is held for " + esc(state.service) + "<br>" + esc(fmtWhen()),
+                    booking: esc(cust) + " is held for " + esc(state.service) + "<br>" + esc(fmtWhen()),
+                    quote: "Quote request sent for " + esc((document.getElementById("need") || {}).value || state.service) + ".",
+                    contact: "Message sent to " + esc(biz) + ".",
+                    after: "After-hours message saved. " + esc(biz) + " sees it in the morning.",
+                    after_hours: "After-hours message saved.",
+                    callback: "Text-back sent to " + esc((document.getElementById("cback") || {}).value || phone) + ".",
+                    remind: "Reminder queued for " + esc(fmtWhen()) + ".",
+                    reminders: "Reminder queued for " + esc(fmtWhen()) + "."
+                };
+                done.innerHTML = "<h2>It worked.</h2><p>" + (lines[kind] || "Done.") + "<br>We’ll confirm at " + esc(phone || cust) + ".</p>";
+                done.classList.add("show");
+            }
+
+            paint();
+        }
+    </script>
+</body>
+</html>
